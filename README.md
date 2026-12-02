@@ -4,6 +4,12 @@ This is a third-party plugin that helps you use [reWASD](https://rewasd.com/) wi
 
 The plugin applies the right reWASD profile before a game starts and restores a suitable profile after the game exits. It can also hide and restore the EmulationStation interface and start or stop Steam when needed.
 
+## Motivation
+
+When I started adding Windows games to Retrobat, I ran into controller compatibility problems: some games worked best with a DualShock 4, while others expected an Xbox 360 controller. I wanted a way to select the right reWASD profile automatically for each game instead of changing settings by hand.
+
+I also found that some games behave better when EmulationStation is hidden during startup, but Retrobat's setting applies globally. This plugin makes that behavior available on a per-game basis, alongside the controller profile selection, so each game can start with the setup it needs.
+
 ## What it does
 
 - Starts Retrobat with a clean reWASD profile setup.
@@ -108,3 +114,17 @@ Additional profile names can be mapped in `Scripts/Profiles.ahk`.
 - Sunshine support reads `gamepad` from its `sunshine.conf` file.
 
 I can't guarantee that every game will work in every setup, but the plugin is designed to keep per-game and per-session configuration as small as possible.
+
+## Donations
+
+I haven't charging for this plugin. For me, it's a kind of hobby, and I like to contribute a few improvements and automations to help people with the same difficulties I had.
+
+Anyway, if you feel grateful and would like to make a donation, please use the button below, it will help me to improve this plugin!
+
+<br />
+
+<p>
+    <a href="https://www.paypal.com/donate/?business=XQSLGGZK6WKVS&no_recurring=0&item_name=Plugin+for+automatic+selection+of+joystick+profiles+to+be+used+in+Retrobat+with+ps4+joysticks&currency_code=USD">
+        <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif">
+    </a>
+</p>
