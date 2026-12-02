@@ -1,21 +1,43 @@
-#Include Vars.ahk
 #Include Profiles.ahk
 
 START_Rewasd() {
-	if not GET_EnvVar("reWASDCommandLine") {
-		loop files A_ProgramFiles . "\reWASDCommandLine.exe", "R" {
-			SET_EnvVar "reWASDCommandLine",
-				A_LoopFilePath
+	if !FileExist(GET_EnvVar("reWASDCommandLine")) {
+		try {
+			SplitPath(
+				Trim(RegExReplace(RegRead("HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\reWASD", "DisplayIcon"), ',"?\d+$'), '"')
+					, , &reWASDPath
+			)
 		}
+		catch {
+			try SplitPath(
+				ProcessGetPath("reWASDEngine.exe")
+					, , &reWASDPath
+			)
+		}
+
+		reWASDCommandLine := (IsSet(reWASDPath) ? reWASDPath : A_ProgramFiles . "\reWASD") . "\reWASDCommandLine.exe"
+
+		if FileExist(reWASDCommandLine)
+			SET_EnvVar "reWASDCommandLine", reWASDCommandLine
 	}
 
-	CHANGE_Profile("xbox360")
-	START_Retrobat()
+	CHANGE_Profile()
 }
 
 START_Retrobat() {
-	RunWait "..\..\..\emulationstation\"
-		. "emulationstation.exe"
+	static RetrobatPath, RetrobatWorkDir
+
+	if !IsSet(RetrobatPath) {
+		SplitPath(
+			A_ScriptDir "\..\..\..\RetroBat.exe"
+				, , &RetrobatWorkDir
+		)
+
+		RetrobatPath := RetrobatWorkDir "\RetroBat.exe"
+	}
+
+	if FileExist(RetrobatPath)
+		RunWait RetrobatPath, RetrobatWorkDir
 
 	FINISH_Rewasd()
 }
@@ -23,10 +45,14 @@ START_Retrobat() {
 FINISH_Rewasd() {
 	CHANGE_Profile()
 
-	While ProcessExist("Engine.exe") {
-		ProcessClose "Engine.exe"
-		Sleep 2000
+	Loop 3 {
+		if !(pid := ProcessClose("Engine.exe")) || ProcessWaitClose(pid, 2)
+			break
 	}
+
+	if A_UserName = "Moonlight"
+		Shutdown 0
 }
 
 START_Rewasd()
+START_Retrobat()

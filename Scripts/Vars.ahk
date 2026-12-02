@@ -1,12 +1,14 @@
 GET_EnvVar(Name := "") {
-  if Name
-    Return RegRead("HKEY_CURRENT_USER\Environment", Name, "")
+	return Name ? RegRead("HKCU\Environment", Name, "") : ""
 }
 
 SET_EnvVar(Name := "", Value := "") {
-  if Name and Value
-    RegWrite Value,
-      "REG_SZ", "HKEY_CURRENT_USER\Environment", Name
+	if Name && Value {
+		RegWrite Value,
+			"REG_SZ", "HKEY_CURRENT_USER\Environment", Name
 
-    Return Value
+		return Value
+	}
+
+	return ""
 }
