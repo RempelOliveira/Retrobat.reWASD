@@ -81,7 +81,7 @@ Replace `<GAME-DIRECTORY>` with the folder containing the game executable; use `
 |---|---|
 | `<INTERFACE-OPTION>` | `hide-emulationstation` minimizes EmulationStation while the game runs, then restores it. |
 | `<MENU-OPTION>` | `skip-menu` sends Enter after the game window opens. Use it to dismiss setup menus that some games show on startup and that require selecting Play, Start, or a similar option. |
-| `<ADDITIONAL-PROCESS>` | Optional process name to monitor along with the game; multiple process names can be separated with `|`. Some games start one process and then switch to another. For those games, list every process they may open so the script does not think the game has already closed during startup. You may need to test which process names the game uses. |
+| `<ADDITIONAL-PROCESS>` | Optional process name to monitor along with the game; multiple process names can be separated with a pipe (&#124;). Some games start one process and then switch to another. For those games, list every process they may open so the script does not think the game has already closed during startup. You may need to test which process names the game uses. |
 
 Arguments are positional. Pass `""` for an optional parameter you want to skip when you need to provide a parameter to its right.
 
